@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VHNSNC (Civic Fix) Complaint Portal — Virudhunagar Hindu Nadars' Senthikumara Nadar College</title>
+    <link rel="icon" type="image/png" href="/static/assets/logos/vhnsnc_emblem.png">
+    
+    <!-- Chart.js for Visual Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Glowing College Seal Emblem Loading Overlay -->
+    <div id="logo-loader-screen">
+        <img src="/static/assets/logos/vhnsnc_emblem.png" alt="VHNSNC Seal Emblem" class="glow-loader-logo">
+        <div class="loader-title">VHNSNC (Civic Fix) Complaint Portal</div>
+        <div class="loader-sub">Loading AI Models & Campus Services...</div>
+    </div>
+
+    <!-- 3D Animated Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Fixed Header & Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <img src="/static/assets/logos/vhnsnc_logo.png" alt="VHNSNC Logo" class="header-logo" id="header-primary-logo">
+        </div>
+
+        <div class="header-center">
+            <h1 class="portal-title" data-i18n="title">VHNSNC (Civic Fix) Complaint Portal</h1>
+            <div class="portal-tagline" data-i18n="tagline">Report. Track. Resolve.</div>
+        </div>
+
+        <div class="nav-right">
+            <button class="lang-btn" id="lang-toggle-btn" onclick="toggleLanguage()">EN | TA</button>
+            <div id="nav-auth-actions" style="display:flex; gap:10px;">
+                <button class="btn btn-secondary" onclick="openModal('login-modal')" data-i18n="loginBtn">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register-modal')" data-i18n="registerBtn">Register</button>
+            </div>
+            <img src="/static/assets/logos/vhnsnc_emblem.png" alt="VHNSNC Seal Emblem" class="header-logo" id="header-emblem-logo">
+        </div>
+    </header>
+
+    <!-- Floating AI Chatbot Launcher & Drawer -->
+    <div class="chatbot-launcher" onclick="toggleChatbot()" title="Open AI Chatbot">💬</div>
+    
+    <div class="chatbot-drawer" id="chatbot-drawer">
+        <div class="chat-header">
+            <div class="chat-title">🤖 <span data-i18n="botTitle">VHNSNC AI Assistant</span></div>
+            <button style="background:none; border:none; color:#94a3b8; cursor:pointer;" onclick="toggleChatbot()">✕</button>
+        </div>
+        <div class="chat-body" id="chat-messages-body">
+            <div class="chat-msg bot">
+                Hello! I am your AI campus maintenance assistant. Ask me about your complaint status (e.g., "is my complaint #101 resolved?") or campus facilities.
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" class="chat-input" id="chat-input-field" placeholder="Ask about complaint status..." data-i18n="botHolder" onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button class="chat-send-btn" onclick="sendChatMessage()">➔</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main Content Body -->
+    <main class="main-content">
+
+        <!-- HERO SECTION (Home Page with Glowing Welcome Title) -->
+        <section id="hero-section" class="hero-section">
+            <div class="hero-badge" data-i18n="heroBadge">🏛️ Virudhunagar Hindu Nadars' Senthikumara Nadar College</div>
+            <h1 class="hero-heading" data-i18n="heroHeading">Campus Facility & Maintenance Portal</h1>
+            <p class="hero-sub" data-i18n="heroSub">
+                Report any campus issue in plain text. AI automatically classifies your complaint, calculates SLA target resolution time, detects duplicates, and assigns the best maintenance technician.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary hero-btn" onclick="openModal('login-modal')" data-i18n="loginBtn">Login to Portal</button>
+                <button class="btn btn-secondary hero-btn" onclick="openModal('register-modal')" data-i18n="registerBtn">Register Account</button>
+            </div>
+        </section>
+
+        <!-- FEATURES LIST SECTION -->
+        <section id="features-section" class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <div class="feature-text" data-i18n="feat1">Submit a complaint with photo, location & category in seconds</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-text" data-i18n="feat2">AI instantly classifies and prioritizes your issue</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <div class="feature-text" data-i18n="feat3">Get email updates from submission to resolution</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-text" data-i18n="feat4">Ask our chatbot for your complaint status anytime</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-text" data-i18n="feat5">Use the portal in English or Tamil</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text" data-i18n="feat6">Admins get a live dashboard with reports & SLA tracking</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER DASHBOARD VIEW -->
+        <section id="user-dashboard-view" style="display:none;">
+            <div class="dashboard-header">
+                <h2 class="dash-title" data-i18n="myComplaintsTitle">My Complaint History & Live Tracking</h2>
+                <button class="btn btn-primary" onclick="openModal('complaint-modal')" data-i18n="submitComplaintTitle">+ Register New Complaint</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="ticketId">Ticket ID</th>
+                            <th data-i18n="complaintTitleLabel">Title</th>
+                            <th data-i18n="category">Category</th>
+                            <th data-i18n="priority">Priority</th>
+                            <th data-i18n="location">Location</th>
+                            <th data-i18n="status">Status</th>
+                            <th data-i18n="assignedStaff">Assigned Staff</th>
+                            <th data-i18n="action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-complaints-tbody">
+                        <!-- Loaded dynamically via app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ADMIN DASHBOARD VIEW -->
+        <section id="admin-dashboard-view" style="display:none;">
+            <div class="dashboard-header">
+                <h2 class="dash-title" data-i18n="adminDashTitle">Campus Maintenance Operations Center</h2>
+                <div class="admin-report-controls">
+                    <select id="report-time-filter" class="form-select time-filter-select">
+                        <option value="all">All Time Report</option>
+                        <option value="daily">Daily (Last 24h)</option>
+                        <option value="weekly">Weekly (Last 7 Days)</option>
+                        <option value="monthly">Monthly (Last 30 Days)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="downloadCSVReport()" data-i18n="downloadReport">📥 Download Report (CSV)</button>
+                    <button class="btn btn-secondary" onclick="openForwardReportModal()" data-i18n="forwardReport">✉️ Forward Email</button>
+                </div>
+            </div>
+
+            <!-- KPI Metric Counters -->
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-val" id="metric-total">0</div>
+                    <div class="metric-label" data-i18n="totalComplaints">Total Complaints</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" id="metric-new">0</div>
+                    <div class="metric-label" data-i18n="newTickets">New Tickets</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" id="metric-assigned">0</div>
+                    <div class="metric-label" data-i18n="assignedTickets">Assigned</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" id="metric-in-progress">0</div>
+                    <div class="metric-label" data-i18n="inProgressTickets">In Progress</div>
+                </div>
+                <div class="metric-card waiting">
+                    <div class="metric-val" id="metric-waiting">0</div>
+                    <div class="metric-label" data-i18n="waitingTickets">Pending Confirmation</div>
+                </div>
+                <div class="metric-card resolved">
+                    <div class="metric-val" id="metric-resolved">0</div>
+                    <div class="metric-label" data-i18n="resolvedTickets">Resolved</div>
+                </div>
+                <div class="metric-card overdue">
+                    <div class="metric-val" id="metric-overdue">0</div>
+                    <div class="metric-label" data-i18n="overdueTickets">Overdue SLA</div>
+                </div>
+                <div class="metric-card critical">
+                    <div class="metric-val" id="metric-critical">0</div>
+                    <div class="metric-label" data-i18n="criticalTickets">Critical Priority</div>
+                </div>
+            </div>
+
+            <!-- Visual Pie Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-title">📊 Staff Workload & Active Task Distribution</div>
+                    <div class="chart-container">
+                        <canvas id="chart-staff-workload"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">🍩 Complaint Status Breakdown</div>
+                    <div class="chart-container">
+                        <canvas id="chart-status-breakdown"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin AI Natural Language Assistant Bar -->
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:20px; margin-bottom:30px;">
+                <h3 style="font-size:1.1rem; color:var(--text-main); margin-bottom:10px;" data-i18n="adminAssistantTitle">🤖 Admin AI Natural Language Assistant</h3>
+                <form onsubmit="handleAdminAIQuery(event)" style="display:flex; gap:10px;">
+                    <input type="text" id="admin-ai-input" class="form-input" placeholder="Ask a natural language query (e.g., 'Show all unresolved high priority electrical complaints')" data-i18n="adminQueryHolder" style="flex:1;">
+                    <button type="submit" class="btn btn-primary" data-i18n="searchBtn">Ask AI</button>
+                </form>
+                <div id="admin-ai-reply" style="display:none; margin-top:15px; padding:12px; background:var(--bg-elevated); border-left:4px solid var(--primary); border-radius:4px; font-size:0.9rem; line-height:1.5;"></div>
+            </div>
+
+            <!-- Staff Management Section (Add & Edit Staff) -->
+            <div style="margin-bottom:30px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h3 style="font-size:1.1rem; color:var(--text-main);" data-i18n="staffWorkloadTitle">Maintenance Staff Workload & Management</h3>
+                    <button class="btn btn-primary" style="padding:6px 14px; font-size:0.85rem;" onclick="openAddStaffModal()" data-i18n="addStaffBtn">➕ Add Maintenance Staff</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Staff Name</th>
+                                <th>Category Team</th>
+                                <th>Current Active Workload</th>
+                                <th>Stationed Location</th>
+                                <th>Availability</th>
+                                <th>Edit Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-workload-tbody">
+                            <!-- Loaded via app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Master Complaints Management Table -->
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h3 style="font-size:1.1rem; color:var(--text-main);">Master Complaints Management Table</h3>
+                    <div style="display:flex; gap:10px;">
+                        <select id="filter-status" onchange="loadAdminComplaints()" class="form-select" style="width:auto; padding:6px 12px; font-size:0.85rem;">
+                            <option value="">All Statuses</option>
+                            <option value="New">New</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="In-Progress">In-Progress</option>
+                            <option value="Waiting for Confirmation">Pending Confirmation</option>
+                            <option value="Resolved & Confirmed">Resolved & Confirmed</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
+                        <select id="filter-category" onchange="loadAdminComplaints()" class="form-select" style="width:auto; padding:6px 12px; font-size:0.85rem;">
+                            <option value="">All Categories</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Civil/Furniture">Civil/Furniture</option>
+                            <option value="Network/IT">Network/IT</option>
+                            <option value="Housekeeping">Housekeeping</option>
+                            <option value="Lab Equipment">Lab Equipment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Title & Reporter</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Assigned Staff</th>
+                                <th>Update Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-complaints-tbody">
+                            <!-- Loaded via app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- UNIFIED LOGIN MODAL -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Account Login</div>
+                <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="e.g. karthik@vhnsnc.edu.in or admin@vhnsnc.edu.in" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+                    <span style="font-size:0.85rem; color:var(--text-muted);">New here? <a href="#" onclick="closeModal('login-modal'); openModal('register-modal');" style="color:var(--primary);">Register account</a></span>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal-overlay" id="register-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="registerBtn">Register Account</div>
+                <button class="modal-close" onclick="closeModal('register-modal')">✕</button>
+            </div>
+            <form onsubmit="handleRegisterSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="reg-name" class="form-input" placeholder="e.g. S. Karthik Raja" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="e.g. karthik@vhnsnc.edu.in" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">User Role Type</label>
+                    <select id="reg-user-type" class="form-select" onchange="handleUserTypeChange()">
+                        <option value="Student">Student</option>
+                        <option value="Teaching Staff">Teaching Staff</option>
+                        <option value="Non-Teaching Staff">Non-Teaching Staff</option>
+                    </select>
+                </div>
+
+                <div id="student-extra-fields">
+                    <div class="form-group">
+                        <label class="form-label">Roll Number</label>
+                        <input type="text" id="reg-roll" class="form-input" placeholder="e.g. 21UCA042">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Class & Year</label>
+                        <input type="text" id="reg-class" class="form-input" placeholder="e.g. 3rd BCA A">
+                    </div>
+                </div>
+
+                <div id="staff-extra-fields" style="display:none;">
+                    <div class="form-group">
+                        <label class="form-label">Designation (Optional)</label>
+                        <input type="text" id="reg-desig" class="form-input" placeholder="e.g. Assistant Professor">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Department</label>
+                    <input type="text" id="reg-dept" class="form-input" placeholder="e.g. Computer Applications">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contact Number (Optional)</label>
+                    <input type="text" id="reg-contact" class="form-input" placeholder="e.g. 9876543210">
+                </div>
+
+                <div style="margin-top:20px;">
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Create Account & Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER NEW COMPLAINT MODAL -->
+    <div class="modal-overlay" id="complaint-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="submitComplaintTitle">+ Register a Campus Complaint</div>
+                <button class="modal-close" onclick="closeModal('complaint-modal')">✕</button>
+            </div>
+            <form id="complaint-form" onsubmit="handleComplaintSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="complaintTitleLabel">Complaint Title</label>
+                    <input type="text" name="title" id="complaint-title" class="form-input" placeholder="e.g. Projector not working in 3rd BCA Classroom" required oninput="triggerAIPredictPreview()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="descriptionLabel">Detailed Description</label>
+                    <textarea name="description" id="complaint-desc" class="form-textarea" placeholder="Describe the issue in your own words..." required oninput="triggerAIPredictPreview()"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="locationLabel">Campus Location</label>
+                    <input type="text" name="location" id="complaint-location" class="form-input" placeholder="Building / Floor / Room Number (e.g. Main Block Room 204)" required oninput="triggerAIPredictPreview()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="categoryLabel">Category (Auto-Suggested by AI)</label>
+                    <select name="category" id="complaint-category" class="form-select">
+                        <option value="">AI Auto-Detect Category</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Civil/Furniture">Civil/Furniture</option>
+                        <option value="Network/IT">Network/IT</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Lab Equipment">Lab Equipment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Custom Styled Purple File Upload Input -->
+                <div class="form-group">
+                    <label class="form-label" data-i18n="uploadLabel">Upload Photo (Optional)</label>
+                    <div class="custom-file-upload">
+                        <div class="file-upload-btn">
+                            <span id="file-name-preview">📷 Choose Photo File...</span>
+                        </div>
+                        <input type="file" name="image" accept="image/*" class="file-upload-input" onchange="updateFileNamePreview(this)">
+                    </div>
+                </div>
+
+                <!-- AI Live Preview Card -->
+                <div class="ai-preview-card" id="ai-preview-card" style="display:none;">
+                    <div class="ai-preview-title" data-i18n="aiPreviewTitle">✨ AI Instant Prediction & Auto-Assignment</div>
+                    <div style="font-size:0.85rem; line-height:1.5;">
+                        <div>Category: <strong id="ai-pred-category" style="color:#a78bfa;">-</strong> | Priority: <strong id="ai-pred-priority" style="color:#f59e0b;">-</strong></div>
+                        <div style="margin-top:4px;">Suggested Action: <em id="ai-pred-action">-</em></div>
+                        <div style="margin-top:4px; color:#10b981;">Staff Recommendation: <span id="ai-pred-assignment">-</span></div>
+                        <div id="ai-pred-duplicates" style="margin-top:6px;"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top:24px;">
+                    <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="submitBtn">Submit Ticket Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- USER CONFIRMATION & FEEDBACK MODAL -->
+    <div class="modal-overlay" id="confirm-resolution-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Confirm Resolution & Rate Service</div>
+                <button class="modal-close" onclick="closeModal('confirm-resolution-modal')">✕</button>
+            </div>
+            <form onsubmit="handleConfirmSubmit(event)">
+                <input type="hidden" id="confirm-ticket-id">
+                <div style="margin-bottom:15px; color:#a78bfa; font-weight:600;" id="confirm-ticket-title"></div>
+                <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:15px;">Was this issue resolved to your satisfaction? Please rate your experience:</p>
+
+                <div class="form-group">
+                    <label class="form-label">Star Rating (1 to 5 Stars)</label>
+                    <div class="star-rating" id="star-rating-selector">
+                        <span onclick="setStarRating(1)">★</span>
+                        <span onclick="setStarRating(2)">★</span>
+                        <span onclick="setStarRating(3)">★</span>
+                        <span onclick="setStarRating(4)">★</span>
+                        <span onclick="setStarRating(5)" class="active">★</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Feedback & Comments (Optional)</label>
+                    <textarea id="confirm-feedback-text" class="form-textarea" placeholder="Share your experience or thank the technician..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; background:#10b981;">Confirm Issue Resolved & Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DETAILS MODAL -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title" id="detail-modal-title">Complaint Details</div>
+                <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+            </div>
+            <div id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ADD STAFF MODAL -->
+    <div class="modal-overlay" id="add-staff-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Add Maintenance Staff</div>
+                <button class="modal-close" onclick="closeModal('add-staff-modal')">✕</button>
+            </div>
+            <form id="add-staff-form" onsubmit="handleAddStaffSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Staff Full Name</label>
+                    <input type="text" id="add-staff-name" class="form-input" placeholder="e.g. M. Rajesh" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address (Optional)</label>
+                    <input type="email" id="add-staff-email" class="form-input" placeholder="e.g. rajesh@vhnsnc.edu.in">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category Team</label>
+                    <select id="add-staff-cat" class="form-select">
+                        <option value="Electrical">Electrical</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Civil/Furniture">Civil/Furniture</option>
+                        <option value="Network/IT">Network/IT</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Lab Equipment">Lab Equipment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stationed Location</label>
+                    <input type="text" id="add-staff-loc" class="form-input" placeholder="e.g. IT Block" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Add Staff Member</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT STAFF MODAL -->
+    <div class="modal-overlay" id="edit-staff-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Edit Maintenance Staff Record</div>
+                <button class="modal-close" onclick="closeModal('edit-staff-modal')">✕</button>
+            </div>
+            <form onsubmit="handleEditStaffSubmit(event)">
+                <input type="hidden" id="edit-staff-id">
+                <div class="form-group">
+                    <label class="form-label">Staff Full Name</label>
+                    <input type="text" id="edit-staff-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="edit-staff-email" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category Team</label>
+                    <select id="edit-staff-cat" class="form-select">
+                        <option value="Electrical">Electrical</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Civil/Furniture">Civil/Furniture</option>
+                        <option value="Network/IT">Network/IT</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Lab Equipment">Lab Equipment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stationed Location</label>
+                    <input type="text" id="edit-staff-loc" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Availability Status</label>
+                    <select id="edit-staff-avail" class="form-select">
+                        <option value="1">Available</option>
+                        <option value="0">Busy / On-Leave</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save Staff Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- REASSIGN STAFF MODAL -->
+    <div class="modal-overlay" id="reassign-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Edit / Reassign Staff Technician</div>
+                <button class="modal-close" onclick="closeModal('reassign-modal')">✕</button>
+            </div>
+            <form onsubmit="handleReassignSubmit(event)">
+                <input type="hidden" id="reassign-ticket-id">
+                <div class="form-group">
+                    <label class="form-label">Select Replacement Technician</label>
+                    <select id="reassign-staff-select" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reassignment Rationale</label>
+                    <textarea id="reassign-reason-text" class="form-textarea" placeholder="State reason for changing staff (user will receive email notification)..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Reassign Staff & Notify User</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FORWARD REPORT MODAL -->
+    <div class="modal-overlay" id="forward-report-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title">Forward Report via Email</div>
+                <button class="modal-close" onclick="closeModal('forward-report-modal')">✕</button>
+            </div>
+            <form onsubmit="handleForwardReportSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Recipient Email Address</label>
+                    <input type="email" id="forward-email-input" class="form-input" placeholder="e.g. principal@vhnsnc.edu.in" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Dispatch Email Report</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-text" data-i18n="footerText">
+        © 2026 Virudhunagar Hindu Nadars' Senthikumara Nadar College (VHNSNC). All rights reserved.
+    </footer>
+
+    <!-- Frontend JavaScript Files -->
+    <script src="/static/js/i18n.js"></script>
+    <script src="/static/js/cat_loader.js"></script>
+    <script src="/static/js/chatbot.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

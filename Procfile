@@ -1,0 +1,1 @@
+web: gunicorn --chdir project/backend app:app --bind 0.0.0.0:$PORT --workers 2 --preload --timeout 120

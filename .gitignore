@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.zip
+*.pdf
+project/static/uploads/*
+!project/static/uploads/.gitkeep

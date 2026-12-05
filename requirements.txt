@@ -1,0 +1,9 @@
+Flask
+PyMySQL
+cryptography
+python-dotenv
+requests
+gunicorn
+numpy
+joblib
+scikit-learn==1.9.1
